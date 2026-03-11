@@ -1,0 +1,17 @@
+exclude_status:
+  - 404
+  - 403
+  - 429
+  - 503
+exclude_tech:
+  - "Cloudflare"
+  - "Akamai"
+  - "Incapsula"
+  - "Imperva"
+exclude_body_regex:
+  - '(?i)page not found'
+  - '(?i)access denied'
+  - '(?i)403 forbidden'
+  - '(?i)rate limit.*exceeded'
+  - '(?i)waf.*block'
+min_confidence: 0.65

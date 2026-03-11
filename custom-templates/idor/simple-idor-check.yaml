@@ -1,0 +1,25 @@
+id: simple-idor-parameter
+
+info:
+  name: Potential IDOR - Sequential ID Manipulation
+  author: encrypter15
+  severity: high
+  tags: idor,access-control
+
+http:
+  - raw:
+      - |
+        GET /api/user/1 HTTP/1.1
+        Host: {{Hostname}}
+
+    extractors:
+      - type: regex
+        name: userid
+        part: body
+        regex:
+          - '"id":\s*(\d+)'
+
+    matchers:
+      - type: dsl
+        dsl:
+          - "len(userid) > 0"

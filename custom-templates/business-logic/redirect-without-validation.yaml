@@ -1,0 +1,22 @@
+id: open-redirect-no-validation
+
+info:
+  name: Open Redirect - No Referer Validation
+  author: encrypter15
+  severity: medium
+  tags: redirect,logic
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/redirect?url=https://evil.com"
+    matchers-condition: and
+    matchers:
+      - type: regex
+        regex:
+          - '(?i)^Location: https?://evil\.com'
+        part: header
+      - type: status
+        status:
+          - 301
+          - 302
